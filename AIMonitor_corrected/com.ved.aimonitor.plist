@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ved.aimonitor</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Applications/AIMonitor.app/Contents/MacOS/AIMonitor</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <!-- If AIMonitor ever crash-loops, this caps restarts to once every
+         10s instead of launchd respawning it as fast as it can exit —
+         a crash loop shouldn't itself become a CPU/battery problem. -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>/tmp/aimonitor.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/aimonitor.err</string>
+</dict>
+</plist>
